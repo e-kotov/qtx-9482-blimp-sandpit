@@ -21,3 +21,6 @@ format:
     section-numbering: 1.1.1
     keep-typ: false
   gfm: default
+
+editor:
+  render-on-save: true

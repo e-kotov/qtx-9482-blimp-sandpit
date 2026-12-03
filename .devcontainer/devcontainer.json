@@ -8,14 +8,14 @@
   "portsAttributes": {
     "4200": {
       "label": "Quarto Preview",
-      "onAutoForward": "openPreview"
+      "onAutoForward": "openBrowserOnce"
     }
   },
   "customizations": {
     "vscode": {
       "settings": {
         "editor.wordWrap": "on",
-        "quarto.render.previewType": "internal",
+        "quarto.render.previewType": "external",
         "git.autofetch": true
       },
       "extensions": [
