@@ -1,0 +1,12 @@
+{
+  "editor.wordWrap": "on",
+  "quarto.render.previewType": "internal",
+  "[quarto]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": true
+    }
+  }
+}

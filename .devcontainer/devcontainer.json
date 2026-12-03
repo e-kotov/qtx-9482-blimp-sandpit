@@ -1,0 +1,30 @@
+{
+  "name": "Quarto + Typst Sandbox",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [4200],
+  "portsAttributes": {
+    "4200": {
+      "label": "Quarto Preview",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.wordWrap": "on",
+        "quarto.render.previewType": "internal",
+        "git.autofetch": true
+      },
+      "extensions": [
+        "quarto.quarto",
+        "mathematic.vscode-pdf",
+        "ms-vscode.live-server",
+        "yunierolivera.markdown-quarto-word-count",
+        "github.vscode-pull-request-github"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+---
+title: "Untitled Template Sandbox"
+date: last-modified
+abstract: |
+  Temporary boilerplate document for testing Quarto HTML, Typst PDF, and GFM
+  Markdown rendering inside Codespaces, VS Code, and Positron.
+---
+
+*Word count: WC_MAIN words (main text) + WC_REFS words (references) = WC_TOTAL words (total)*
+
+# Introduction {#sec-intro}
+
+This is a minimal placeholder manuscript with a dummy citation [@doe2020] and
+cross-references (@sec-method, @eq-demo, @tbl-demo).
+
+# Method {#sec-method}
+
+A simple linear expression:
+
+$$
+y_i = \alpha + \beta x_i + \varepsilon_i.
+$$ {#eq-demo}
+
+@tbl-demo checks Markdown table rendering across HTML, Typst PDF, and GFM.
+
+| Item | Format | Status |
+|---|---|---|
+| Source | `paper.qmd` | Placeholder |
+| Output | HTML, Typst PDF, MD | Active |
+
+: Minimal test table. {#tbl-demo}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,15 @@
+# Quarto caches and rendered outputs (keep paper.qmd as the single source of truth)
+/.quarto/
+/*_files/
+/paper.html
+/paper.pdf
+/paper.md
+/*.typ
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+**/*.quarto_ipynb
