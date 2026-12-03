@@ -5,7 +5,7 @@ project:
 
 bibliography: references.bib
 filters:
-  - wordcount.lua
+  - .utils/wordcount.lua
 
 format:
   html:
