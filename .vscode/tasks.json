@@ -2,19 +2,35 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Quarto: Render All (HTML + Typst PDF + MD)",
+      "label": "Quarto: Watch PDF + MD on Save (no browser)",
       "type": "shell",
-      "command": "quarto render paper.qmd",
+      "command": "quarto preview paper.qmd --to typst,gfm --no-serve",
       "group": {
         "kind": "build",
         "isDefault": true
       },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      },
       "problemMatcher": []
     },
     {
-      "label": "Quarto: Render HTML",
+      "label": "Quarto: Watch PDF Only on Save (no browser)",
       "type": "shell",
-      "command": "quarto render paper.qmd --to html",
+      "command": "quarto preview paper.qmd --to typst --no-serve",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Quarto: Render All (Typst PDF + HTML + MD)",
+      "type": "shell",
+      "command": "quarto render paper.qmd",
       "group": "build",
       "problemMatcher": []
     },
@@ -26,22 +42,17 @@
       "problemMatcher": []
     },
     {
-      "label": "Quarto: Render Markdown (GFM)",
+      "label": "Quarto: Render HTML",
       "type": "shell",
-      "command": "quarto render paper.qmd --to gfm",
+      "command": "quarto render paper.qmd --to html",
       "group": "build",
       "problemMatcher": []
     },
     {
-      "label": "Quarto: Preview HTML",
+      "label": "Quarto: Render Markdown (GFM)",
       "type": "shell",
-      "command": "quarto preview paper.qmd --to html --port 4200 --no-browser",
-      "problemMatcher": []
-    },
-    {
-      "label": "Quarto: Preview Typst PDF",
-      "type": "shell",
-      "command": "quarto preview paper.qmd --to typst --no-browser",
+      "command": "quarto render paper.qmd --to gfm",
+      "group": "build",
       "problemMatcher": []
     }
   ]
