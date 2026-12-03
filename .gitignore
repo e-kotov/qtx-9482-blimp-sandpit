@@ -1,6 +1,7 @@
 # Quarto caches and rendered outputs (keep paper.qmd as the single source of truth)
 /.quarto/
 /*_files/
+/index.html
 /paper.html
 /paper.pdf
 /paper.md

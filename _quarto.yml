@@ -9,6 +9,7 @@ filters:
 
 format:
   html:
+    output-file: index.html
     toc: true
     number-sections: true
     embed-resources: true
