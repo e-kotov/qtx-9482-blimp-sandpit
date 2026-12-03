@@ -8,11 +8,6 @@ filters:
   - .utils/wordcount.lua
 
 format:
-  html:
-    output-file: index.html
-    toc: true
-    number-sections: true
-    embed-resources: true
   typst:
     citeproc: true
     papersize: a4
@@ -21,6 +16,11 @@ format:
       y: 2.5cm
     section-numbering: 1.1.1
     keep-typ: false
+  html:
+    output-file: index.html
+    toc: true
+    number-sections: true
+    embed-resources: true
   gfm: default
 
 editor:
