@@ -4,13 +4,6 @@
     "dockerfile": "Dockerfile"
   },
   "remoteUser": "vscode",
-  "forwardPorts": [4200],
-  "portsAttributes": {
-    "4200": {
-      "label": "Quarto Preview",
-      "onAutoForward": "silent"
-    }
-  },
   "customizations": {
     "vscode": {
       "settings": {
@@ -21,7 +14,6 @@
       "extensions": [
         "quarto.quarto",
         "mathematic.vscode-pdf",
-        "ms-vscode.live-server",
         "yunierolivera.markdown-quarto-word-count",
         "github.vscode-pull-request-github"
       ]

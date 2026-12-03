@@ -2,9 +2,9 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Quarto: Watch PDF + MD on Save (no browser)",
+      "label": "Quarto: Watch Typst PDF on Save",
       "type": "shell",
-      "command": "quarto preview paper.qmd --to typst,gfm --no-serve",
+      "command": "quarto preview paper.qmd --to typst --no-serve",
       "group": {
         "kind": "build",
         "isDefault": true
@@ -17,41 +17,9 @@
       "problemMatcher": []
     },
     {
-      "label": "Quarto: Watch PDF Only on Save (no browser)",
-      "type": "shell",
-      "command": "quarto preview paper.qmd --to typst --no-serve",
-      "presentation": {
-        "reveal": "silent",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Quarto: Render All (Typst PDF + HTML + MD)",
-      "type": "shell",
-      "command": "quarto render paper.qmd",
-      "group": "build",
-      "problemMatcher": []
-    },
-    {
       "label": "Quarto: Render Typst PDF",
       "type": "shell",
       "command": "quarto render paper.qmd --to typst",
-      "group": "build",
-      "problemMatcher": []
-    },
-    {
-      "label": "Quarto: Render HTML",
-      "type": "shell",
-      "command": "quarto render paper.qmd --to html",
-      "group": "build",
-      "problemMatcher": []
-    },
-    {
-      "label": "Quarto: Render Markdown (GFM)",
-      "type": "shell",
-      "command": "quarto render paper.qmd --to gfm",
       "group": "build",
       "problemMatcher": []
     }
