@@ -1,9 +1,25 @@
 ---
 title: "Untitled Template Sandbox"
+author:
+  - name: Alex Example
+    orcid: 0000-0000-0000-0001
+    affiliations:
+      - ref: inst1
+  - name: Jordan Sample
+    orcid: 0000-0000-0000-0002
+    affiliations:
+      - ref: inst1
+affiliations:
+  - id: inst1
+    department: Quantitative Methods Lab, Department of Placeholder Studies
+    name: Example University
+    city: Sample City
+    country: Exampleland
 date: last-modified
 abstract: |
-  Temporary boilerplate document for testing Quarto HTML, Typst PDF, and GFM
-  Markdown rendering inside Codespaces, VS Code, and Positron.
+  Temporary boilerplate document for testing Quarto Typst PDF rendering styled
+  to match Springer Nature manuscripts inside Codespaces, VS Code, and Positron.
+keywords: [template, sandbox, quarto, typst]
 ---
 
 *Word count: WC_MAIN words (main text) + WC_REFS words (references) = WC_TOTAL words (total)*

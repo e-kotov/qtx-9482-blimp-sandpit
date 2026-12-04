@@ -10,12 +10,16 @@ filters:
 format:
   typst:
     citeproc: true
+    csl: templates/springer-basic-author-date.csl
     papersize: a4
     margin:
-      x: 2.5cm
-      y: 2.5cm
+      x: 3cm
+      y: 2.8cm
     section-numbering: 1.1.1
     keep-typ: false
+    template-partials:
+      - templates/typst-template.typ
+      - templates/typst-show.typ
 
 editor:
   render-on-save: true
