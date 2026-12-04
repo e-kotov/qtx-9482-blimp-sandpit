@@ -131,6 +131,9 @@
       none
     },
   )
+  show figure.where(kind: "quarto-float-tbl"): set block(breakable: true)
+  show figure.where(kind: "quarto-float-tbl"): set figure.caption(position: top)
+  show figure.where(kind: table): set block(breakable: true)
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: it => block(width: 100%, above: 0.45em, below: 0.5em)[
     #set align(left)
