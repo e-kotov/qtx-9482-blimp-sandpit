@@ -114,12 +114,23 @@
     #it
   ]
 
-  // Compact tables matching sn-jnl longtables
+  // Compact left-aligned booktabs tables matching sn-jnl longtables
   show table: it => {
     set text(size: 7.8pt)
     set par(justify: false, leading: 0.5em)
+    show raw.where(block: false): r => text(font: codefont, size: 0.85em)[#r.text.replace("_", "_\u{200B}").replace("/", "/\u{200B}")]
     it
   }
+  show table.cell: set align(left + top)
+  set table.hline(stroke: 0.45pt + black)
+  set table(
+    inset: (x: 4pt, y: 3.5pt),
+    stroke: (_, y) => if y == 0 {
+      (top: 0.5pt + black)
+    } else {
+      none
+    },
+  )
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: it => block(width: 100%, above: 0.45em, below: 0.5em)[
     #set align(left)
@@ -127,6 +138,18 @@
     #set par(justify: false, leading: 0.55em)
     #it
   ]
+
+  // Hanging-indent References block matching sn-basic.bst
+  show <refs>: it => {
+    set text(size: 9pt)
+    set par(
+      justify: true,
+      hanging-indent: 1.5em,
+      leading: 0.58em,
+      spacing: 0.78em,
+    )
+    it
+  }
 
   // --- Centered Springer Nature (sn-jnl) title block ---
   let has-title-block = title != none or (authors != none and authors != ()) or abstract != none
@@ -211,8 +234,3 @@
 
   doc
 }
-
-#set table(
-  inset: (x: 4pt, y: 3.5pt),
-  stroke: none,
-)
