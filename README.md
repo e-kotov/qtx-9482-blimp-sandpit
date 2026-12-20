@@ -2,7 +2,7 @@
 
 Temporary sandbox for testing **Quarto 1 (`quarto` 1.11.9)** and **Quarto 2 (`q2` 2.0.54)** side-by-side with Typst PDF (`paper.qmd` + `references.bib`) across GitHub Codespaces, VS Code, and Positron.
 
-The devcontainer installs both `quarto` (Q1) and `q2` (Q2), puts `typst` and `pandoc` on `PATH` for `q2`, and auto-forwards port `4200` for `q2 preview`.
+The devcontainer installs both `quarto` (Q1) and `q2` (Q2), puts `typst` and `pandoc` (3.15) on `PATH` for `q2`, and auto-forwards port `4200` straight into VS Code's built-in **Simple Browser** (`onAutoForward: "openPreview"`).
 
 ## Quick start (Codespaces / VS Code)
 
