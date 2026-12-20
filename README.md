@@ -6,17 +6,11 @@ The devcontainer installs both `quarto` (Q1) and `q2` (Q2), puts `typst` and `pa
 
 ## Quarto 2 (`q2`) — live preview in Codespaces / VS Code
 
-### Open automatically beside the editor (one-time setup)
+### Open automatically beside the editor
 
-In the Codespace terminal, pull the current sandbox and install its [preview extension](https://github.com/e-kotov/qtx-9482-blimp-sandpit/releases/tag/q2-preview-v0.1.0):
+The devcontainer installs the [preview extension](https://github.com/e-kotov/qtx-9482-blimp-sandpit/releases/tag/q2-preview-v0.1.0) when VS Code attaches. For an existing Codespace, run `git pull --ff-only` and **Codespaces: Rebuild Container** to pick up the devcontainer change. To install without rebuilding, run `bash .devcontainer/install-q2-preview.sh` in the Codespace terminal after pulling. The installer skips an already installed extension.
 
-```bash
-git pull --ff-only
-curl -fL https://github.com/e-kotov/qtx-9482-blimp-sandpit/releases/download/q2-preview-v0.1.0/q2-sandbox-preview-0.1.0.vsix -o /tmp/q2-sandbox-preview-0.1.0.vsix &&
-  code --install-extension /tmp/q2-sandbox-preview-0.1.0.vsix
-```
-
-Open `paper.qmd`, then run **Q2 Sandbox: Start Live Preview** from the Command Palette and pick a mode. The extension starts the server and opens the full preview URL beside the source. Close the preview pane or run **Q2 Sandbox: Stop Live Preview** before switching modes. No container rebuild is needed; if the new command is missing after installing, run **Developer: Reload Window**. Keep port `4200` forwarded and private. If VS Code Web cannot embed the private URL, use the URL in the **Q2 Sandbox Preview** Output channel in a regular browser tab.
+Open `paper.qmd`, then run **Q2 Sandbox: Start Live Preview** from the Command Palette and pick a mode. The extension starts the server and opens the full preview URL beside the source. Close the preview pane or run **Q2 Sandbox: Stop Live Preview** before switching modes. If the command is missing after installation completes, run **Developer: Reload Window**. Keep port `4200` forwarded and private. If VS Code Web cannot embed the private URL, use the URL in the **Q2 Sandbox Preview** Output channel in a regular browser tab.
 
 ### Open manually (no extension required)
 

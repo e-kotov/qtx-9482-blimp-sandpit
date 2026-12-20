@@ -4,6 +4,9 @@
     "dockerfile": "Dockerfile"
   },
   "remoteUser": "vscode",
+  "postAttachCommand": {
+    "Install Q2 preview extension": ["bash", ".devcontainer/install-q2-preview.sh"]
+  },
   "forwardPorts": [4200],
   "portsAttributes": {
     "4200": {
