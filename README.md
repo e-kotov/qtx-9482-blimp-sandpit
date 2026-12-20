@@ -6,6 +6,20 @@ The devcontainer installs both `quarto` (Q1) and `q2` (Q2), puts `typst` and `pa
 
 ## Quarto 2 (`q2`) — live preview in Codespaces / VS Code
 
+### Open automatically beside the editor (one-time setup)
+
+In the Codespace terminal, pull the current sandbox and install its [preview extension](https://github.com/e-kotov/qtx-9482-blimp-sandpit/releases/tag/q2-preview-v0.1.0):
+
+```bash
+git pull --ff-only
+curl -fL https://github.com/e-kotov/qtx-9482-blimp-sandpit/releases/download/q2-preview-v0.1.0/q2-sandbox-preview-0.1.0.vsix -o /tmp/q2-sandbox-preview-0.1.0.vsix &&
+  code --install-extension /tmp/q2-sandbox-preview-0.1.0.vsix
+```
+
+Open `paper.qmd`, then run **Q2 Sandbox: Start Live Preview** from the Command Palette and pick a mode. The extension starts the server and opens the full preview URL beside the source. Close the preview pane or run **Q2 Sandbox: Stop Live Preview** before switching modes. No container rebuild is needed; if the new command is missing after installing, run **Developer: Reload Window**. Keep port `4200` forwarded and private. If VS Code Web cannot embed the private URL, use the URL in the **Q2 Sandbox Preview** Output channel in a regular browser tab.
+
+### Open manually (no extension required)
+
 1. In `paper.qmd`, press `Cmd/Ctrl+Shift+B` and choose **Q2: Live Preview — HTML on Save** or **Q2: Live Preview — Typst PDF**. To type directly into Quarto’s browser editor instead, choose **Q2: Collaborative Editor UI** (this writes edits to `paper.qmd`).
 2. Copy the **full URL** printed in the task terminal. In the Command Palette (`Cmd/Ctrl+Shift+P`), run **Simple Browser: Show** and paste it. If needed, use **View: Move Editor into Next Group** to place the preview beside your source. The task does not open a browser tab on its own.
 3. Edit `paper.qmd` and save to update the viewer. In the collaborative editor, try editing in its own source pane to see updates as you type.

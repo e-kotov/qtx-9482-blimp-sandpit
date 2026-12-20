@@ -1,0 +1,26 @@
+{
+  "name": "q2-sandbox-preview",
+  "displayName": "Quarto 2 Sandbox Preview",
+  "description": "Start a live Quarto 2 preview beside paper.qmd in the Codespaces sandbox.",
+  "publisher": "e-kotov",
+  "version": "0.1.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/e-kotov/qtx-9482-blimp-sandpit.git"
+  },
+  "engines": { "vscode": "^1.100.0" },
+  "extensionKind": ["workspace"],
+  "main": "./extension.cjs",
+  "files": ["extension.cjs", "README.md"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      { "command": "q2Sandbox.startPreview", "title": "Q2 Sandbox: Start Live Preview" },
+      { "command": "q2Sandbox.stopPreview", "title": "Q2 Sandbox: Stop Live Preview" }
+    ]
+  }
+}
