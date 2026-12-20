@@ -4,7 +4,7 @@
     {
       "label": "Q2: Live Preview — Typst PDF (port 4200)",
       "type": "shell",
-      "command": "q2 preview paper.qmd --port 4200 --no-browser",
+      "command": "q2 preview paper.qmd --port 4200 ${BROWSER:+--browser \"$BROWSER\"}",
       "group": "build",
       "presentation": {
         "reveal": "always",
@@ -16,7 +16,7 @@
     {
       "label": "Q2: Live Preview — HTML as-you-type (port 4200)",
       "type": "shell",
-      "command": "q2 preview paper.qmd --to html --port 4200 --no-browser",
+      "command": "q2 preview paper.qmd --to html --port 4200 ${BROWSER:+--browser \"$BROWSER\"}",
       "group": "build",
       "presentation": {
         "reveal": "always",
@@ -28,7 +28,7 @@
     {
       "label": "Q2: Collaborative Editor UI (port 4200, writes edits)",
       "type": "shell",
-      "command": "q2 preview paper.qmd --ui editor --allow-edit --port 4200 --no-browser",
+      "command": "q2 preview paper.qmd --ui editor --allow-edit --port 4200 ${BROWSER:+--browser \"$BROWSER\"}",
       "group": "build",
       "presentation": {
         "reveal": "always",
@@ -40,7 +40,7 @@
     {
       "label": "Q2: Share Live Preview via iroh (--share --ui editor)",
       "type": "shell",
-      "command": "q2 preview paper.qmd --share --ui editor --port 4200 --no-browser",
+      "command": "q2 preview paper.qmd --share --ui editor --port 4200 ${BROWSER:+--browser \"$BROWSER\"}",
       "group": "build",
       "presentation": {
         "reveal": "always",

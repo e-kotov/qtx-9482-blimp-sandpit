@@ -8,7 +8,7 @@
   "portsAttributes": {
     "4200": {
       "label": "Quarto 2 Live Preview",
-      "onAutoForward": "openPreview"
+      "onAutoForward": "silent"
     }
   },
   "customizations": {
@@ -16,7 +16,12 @@
       "settings": {
         "editor.wordWrap": "on",
         "quarto.render.previewType": "internal",
-        "git.autofetch": true
+        "git.autofetch": true,
+        "workbench.externalUriOpeners": {
+          "http://127.0.0.1:4200": "simpleBrowser.open",
+          "http://localhost:4200": "simpleBrowser.open",
+          "https://*.app.github.dev": "simpleBrowser.open"
+        }
       },
       "extensions": [
         "quarto.quarto",
