@@ -1,6 +1,6 @@
 -- Counts main-text words (excluding references and the word-count line itself)
--- and reference words after running citeproc on a dummy copy.
-local stringify = (require 'pandoc.utils').stringify
+-- and reference words. Works in both Quarto 1 (Pandoc) and Quarto 2 (q2).
+local stringify = pandoc.utils.stringify
 
 local function is_quarto_xref(id)
   return id:match("^fig%-")
@@ -19,28 +19,32 @@ local function is_punctuation(text)
 end
 
 function Pandoc(doc)
-  -- 1. Create a dummy document to run citeproc and get accurate counts
-  local dummy = pandoc.Pandoc(doc.blocks, doc.meta)
-  dummy = dummy:walk({
-    Cite = function(el)
-      local citations = {}
-      for _, citation in ipairs(el.citations) do
-        if not is_quarto_xref(citation.id) then
-          table.insert(citations, citation)
+  -- 1. Build a processed copy (run citeproc in Q1 where pandoc.utils.citeproc exists;
+  --    in Q2, walk the document directly).
+  local processed
+  if pandoc.utils.citeproc then
+    local dummy = pandoc.Pandoc(doc.blocks, doc.meta)
+    dummy = dummy:walk({
+      Cite = function(el)
+        local citations = {}
+        for _, citation in ipairs(el.citations) do
+          if not is_quarto_xref(citation.id) then
+            table.insert(citations, citation)
+          end
         end
+        if #citations == 0 then
+          return pandoc.Span({})
+        end
+        el.citations = citations
+        return el
       end
+    })
+    processed = pandoc.utils.citeproc(dummy)
+  else
+    processed = pandoc.Pandoc(doc.blocks, doc.meta)
+  end
 
-      if #citations == 0 then
-        return pandoc.Span({})
-      end
-
-      el.citations = citations
-      return el
-    end
-  })
-  local processed = pandoc.utils.citeproc(dummy)
-
-  -- 2. Count words in the processed dummy blocks
+  -- 2. Count words in the processed blocks
   local total_refs = 0
   local body = processed:walk({
     Div = function(div)

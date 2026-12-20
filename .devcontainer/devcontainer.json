@@ -1,9 +1,16 @@
 {
-  "name": "Quarto + Typst Sandbox",
+  "name": "Quarto 1 + Quarto 2 (q2) + Typst Sandbox",
   "build": {
     "dockerfile": "Dockerfile"
   },
   "remoteUser": "vscode",
+  "forwardPorts": [4200],
+  "portsAttributes": {
+    "4200": {
+      "label": "Quarto 2 Live Preview",
+      "onAutoForward": "openBrowserOnce"
+    }
+  },
   "customizations": {
     "vscode": {
       "settings": {
