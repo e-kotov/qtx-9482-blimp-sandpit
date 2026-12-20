@@ -1,11 +1,6 @@
 {
   "editor.wordWrap": "on",
   "quarto.render.previewType": "internal",
-  "workbench.externalUriOpeners": {
-    "http://127.0.0.1:4200": "simpleBrowser.open",
-    "http://localhost:4200": "simpleBrowser.open",
-    "https://*.app.github.dev": "simpleBrowser.open"
-  },
   "remote.portsAttributes": {
     "4200": {
       "label": "Quarto 2 Live Preview",

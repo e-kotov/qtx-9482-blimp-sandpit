@@ -22,7 +22,9 @@ abstract: |
 keywords: [template, sandbox, quarto, typst]
 ---
 
+::: {.content-visible when-format="typst"}
 *Word count: WC_MAIN words (main text) + WC_REFS words (references) = WC_TOTAL words (total)*
+:::
 
 # Introduction {#sec-intro}
 

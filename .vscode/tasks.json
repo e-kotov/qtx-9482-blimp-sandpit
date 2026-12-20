@@ -3,8 +3,9 @@
   "tasks": [
     {
       "label": "Q2: Live Preview — Typst PDF (port 4200)",
-      "type": "shell",
-      "command": "q2 preview paper.qmd --port 4200 ${BROWSER:+--browser \"$BROWSER\"}",
+      "type": "process",
+      "command": "bash",
+      "args": [".vscode/q2-preview.sh", "--to", "typst"],
       "group": "build",
       "presentation": {
         "reveal": "always",
@@ -14,9 +15,10 @@
       "problemMatcher": []
     },
     {
-      "label": "Q2: Live Preview — HTML as-you-type (port 4200)",
-      "type": "shell",
-      "command": "q2 preview paper.qmd --to html --port 4200 ${BROWSER:+--browser \"$BROWSER\"}",
+      "label": "Q2: Live Preview — HTML on Save (port 4200)",
+      "type": "process",
+      "command": "bash",
+      "args": [".vscode/q2-preview.sh", "--to", "html"],
       "group": "build",
       "presentation": {
         "reveal": "always",
@@ -27,8 +29,9 @@
     },
     {
       "label": "Q2: Collaborative Editor UI (port 4200, writes edits)",
-      "type": "shell",
-      "command": "q2 preview paper.qmd --ui editor --allow-edit --port 4200 ${BROWSER:+--browser \"$BROWSER\"}",
+      "type": "process",
+      "command": "bash",
+      "args": [".vscode/q2-preview.sh", "--ui", "editor", "--allow-edit"],
       "group": "build",
       "presentation": {
         "reveal": "always",
@@ -39,8 +42,9 @@
     },
     {
       "label": "Q2: Share Live Preview via iroh (--share --ui editor)",
-      "type": "shell",
-      "command": "q2 preview paper.qmd --share --ui editor --port 4200 ${BROWSER:+--browser \"$BROWSER\"}",
+      "type": "process",
+      "command": "bash",
+      "args": [".vscode/q2-preview.sh", "--share", "--ui", "editor"],
       "group": "build",
       "presentation": {
         "reveal": "always",

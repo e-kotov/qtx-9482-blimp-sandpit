@@ -2,31 +2,28 @@
 
 Temporary sandbox for testing **Quarto 1 (`quarto` 1.11.9)** and **Quarto 2 (`q2` 2.0.54)** side-by-side with Typst PDF (`paper.qmd` + `references.bib`) across GitHub Codespaces, VS Code, and Positron.
 
-The devcontainer installs both `quarto` (Q1) and `q2` (Q2), puts `typst` and `pandoc` (3.15) on `PATH` for `q2`, forwards port `4200`, and routes `q2 preview` straight into VS Code's built-in **Simple Browser** (`workbench.externalUriOpeners` → `simpleBrowser.open`).
+The devcontainer installs both `quarto` (Q1) and `q2` (Q2), puts `typst` and `pandoc` (3.15) on `PATH` for `q2`, and forwards port `4200`.
 
-## Quick start (Codespaces / VS Code)
+## Quarto 2 (`q2`) — live preview in Codespaces / VS Code
 
-Press `Cmd/Ctrl+Shift+B` to choose a preview task (opens in a split Simple Browser tab beside `paper.qmd`), or run in the terminal:
+1. In `paper.qmd`, press `Cmd/Ctrl+Shift+B` and choose **Q2: Live Preview — HTML on Save** or **Q2: Live Preview — Typst PDF**. To type directly into Quarto’s browser editor instead, choose **Q2: Collaborative Editor UI** (this writes edits to `paper.qmd`).
+2. Copy the **full URL** printed in the task terminal. In the Command Palette (`Cmd/Ctrl+Shift+P`), run **Simple Browser: Show** and paste it. If needed, use **View: Move Editor into Next Group** to place the preview beside your source. The task does not open a browser tab on its own.
+3. Edit `paper.qmd` and save to update the viewer. In the collaborative editor, try editing in its own source pane to see updates as you type.
 
-### Quarto 2 (`q2`) — live auto-updating preview
+The tasks share port `4200`. Stop the current task before switching modes. Keep the port private and, if it is missing from **Ports**, forward `4200` there. If the private URL cannot load inside VS Code Web, open the same full URL in a regular browser tab or use VS Code Desktop connected to the Codespace.
 
-- **Live Typst PDF preview (auto-recompiles in pdf.js):**
-  ```bash
-  q2 preview paper.qmd --port 4200 --browser "$BROWSER"
-  ```
-- **Live HTML preview (updates in-place as you edit):**
-  ```bash
-  q2 preview paper.qmd --to html --port 4200 --browser "$BROWSER"
-  ```
-- **In-browser collaborative editor (Monaco + live preview; `--allow-edit` writes back to disk):**
-  ```bash
-  q2 preview paper.qmd --ui editor --allow-edit --port 4200 --browser "$BROWSER"
-  ```
-- **End-to-end encrypted P2P live share (Automerge + iroh):**
-  ```bash
-  q2 preview paper.qmd --share --ui editor --port 4200 --browser "$BROWSER"
-  ```
-  (Add `--allow-edit` only if guests should be able to save edits to disk.)
+**Editor URL:** Keep the entire `/#/share/…` fragment printed for the current run. Opening only the port’s root from **Ports** shows Quarto Hub’s empty project list, not `paper.qmd`. The viewer URLs similarly include `?page=paper.qmd` to select the document. The HTML preview omits the Typst-only Lua word count.
+
+You can also run the same commands in the terminal from the repo root:
+
+```bash
+bash .vscode/q2-preview.sh --to html
+bash .vscode/q2-preview.sh --to typst
+bash .vscode/q2-preview.sh --ui editor --allow-edit
+bash .vscode/q2-preview.sh --share --ui editor
+```
+
+The last command explicitly starts a peer-to-peer share and prints a separate join string; only give it to intended collaborators.
 
 ### Quarto 1 (`quarto`) — split PDF tab workflow
 

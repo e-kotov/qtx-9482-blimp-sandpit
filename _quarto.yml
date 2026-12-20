@@ -4,11 +4,12 @@ project:
     - paper.qmd
 
 bibliography: references.bib
-filters:
-  - .utils/wordcount.lua
 
 format:
   typst:
+    # The q2 HTML live preview does not sync this local Lua filter.
+    filters:
+      - .utils/wordcount.lua
     citeproc: true
     csl: templates/springer-basic-author-date.csl
     link-citations: true
