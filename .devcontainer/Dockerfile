@@ -2,6 +2,7 @@ FROM mcr.microsoft.com/devcontainers/base:debian
 
 ARG QUARTO_VERSION=1.11.9
 ARG Q2_VERSION=2.0.54
+ARG PANDOC_VERSION=3.15
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -15,9 +16,12 @@ RUN apt-get update \
     && dpkg -i /tmp/quarto.deb \
     && rm -f /tmp/quarto.deb \
     && TYPST_BIN="$(find /opt/quarto -name typst -type f | head -n 1)" \
-    && PANDOC_BIN="$(find /opt/quarto -name pandoc -type f | head -n 1)" \
     && test -x "${TYPST_BIN}" && ln -sf "${TYPST_BIN}" /usr/local/bin/typst \
-    && test -x "${PANDOC_BIN}" && ln -sf "${PANDOC_BIN}" /usr/local/bin/pandoc \
+    && curl -fsSL "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-linux-${ARCH}.tar.gz" \
+        -o /tmp/pandoc.tar.gz \
+    && tar -xzf /tmp/pandoc.tar.gz --strip-components=2 -C /usr/local/bin "pandoc-${PANDOC_VERSION}/bin/pandoc" \
+    && chmod +x /usr/local/bin/pandoc \
+    && rm -f /tmp/pandoc.tar.gz \
     && Q2_TAR="q2-${Q2_VERSION}-linux_${ARCH}.tar.gz" \
     && curl -fsSL "https://github.com/quarto-dev/q2/releases/download/v${Q2_VERSION}/${Q2_TAR}" \
         -o "/tmp/${Q2_TAR}" \
